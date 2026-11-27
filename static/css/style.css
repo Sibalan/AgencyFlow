@@ -1,0 +1,274 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f5fa;
+    color: #252941;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #171b30;
+    color: white;
+    padding: 30px 20px;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    margin-bottom: 55px;
+}
+
+.sidebar h2 span {
+    color: #8981ff;
+}
+
+.nav-label {
+    color: #9298b0;
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #c2c5d5;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.sidebar a:hover {
+    background: #363960;
+    color: white;
+}
+
+.user {
+    margin-top: 80px;
+    padding: 12px;
+    background: #292e4b;
+    border-radius: 8px;
+}
+
+.main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+header, .heading, .welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+header small, .welcome small {
+    color: #8b91a7;
+    letter-spacing: 1px;
+}
+
+h1 {
+    margin-top: 10px;
+}
+
+.online {
+    color: #168b5b;
+    font-size: 13px;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #343978, #7569db);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+}
+
+.welcome small, .welcome p {
+    color: #ddddff;
+}
+
+.welcome h2 {
+    margin: 12px 0;
+}
+
+button {
+    background: #655ce0;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+.secondary-btn {
+    background: #eeedff;
+    color: #625ce0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card, .panel {
+    background: white;
+    border: 1px solid #e9eaf0;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.card p {
+    color: #81879a;
+}
+
+.card h2 {
+    font-size: 30px;
+    margin-top: 15px;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.heading {
+    margin-bottom: 20px;
+}
+
+.heading p {
+    color: #9298a9;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.project-item, .client-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.project-item small, .client-item small {
+    display: block;
+    color: #8b91a7;
+    margin: 8px 0;
+}
+
+.status {
+    display: inline-block;
+    background: #e4f7ed;
+    color: #168b5b;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+th {
+    color: #8b91a7;
+}
+
+td select {
+    min-width: 115px;
+}
+
+input, select, textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border: 1px solid #dddfea;
+    border-radius: 8px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 430px;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #999;
+    font-size: 12px;
+}
+
+@media(max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .sidebar {
+        width: 85px;
+        padding: 15px 8px;
+    }
+
+    .sidebar h2 {
+        font-size: 15px;
+    }
+
+    .sidebar a {
+        font-size: 11px;
+        padding: 10px 5px;
+    }
+
+    .main {
+        padding: 15px;
+    }
+
+    .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
