@@ -4,7 +4,23 @@ import os
 
 # Database location: AgencyFlow/agencyflow.db
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATABASE_PATH = os.path.join(BASE_DIR, "agencyflow.db")
+import sqlite3
+import os
+
+# Database location
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+DATABASE_PATH = os.environ.get(
+    "AGENCYFLOW_DB_PATH",
+    os.path.join(BASE_DIR, "agencyflow.db")
+)
+
+
+def get_db_connection():
+    conn = sqlite3.connect(DATABASE_PATH)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
+    return conn
 
 
 def get_db_connection():
